@@ -8,16 +8,18 @@ class PromptComposerEffect:
     FUNCTION = "promptComposerEffect"
     CATEGORY = "AI WizArt/Prompt Composer Tools/Deprecated"
 
-    effects = None
+    effects = ["-"]
 
-    def __init__(self, script_dir: str):        
-        effects = utils.read_words_from_file(os.path.join(script_dir, "lists/effects.txt"))
+    @classmethod
+    def initialize(cls, script_dir: str) -> None:
+        effects_path = os.path.join(script_dir, "lists", "effects.txt")
+        try:
+            effects = utils.read_words_from_file(effects_path)
+        except FileNotFoundError:
+            effects = []
 
         effects.sort()
-        
-        effects = ['-'] + effects
-
-        PromptComposerEffect.effects = effects
+        cls.effects = ["-"] + effects
 
     @classmethod
     def INPUT_TYPES(s):

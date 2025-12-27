@@ -1,3 +1,4 @@
+import os
 from . import utils
 
 # Prompt Composer Custom Lists
@@ -8,10 +9,12 @@ class PromptComposerCustomLists:
     CATEGORY = "AI WizArt/Prompt Composer Tools"
 
     generatePrompt = utils.generate_prompt
-    custom_lists  = None
-
-    def __init__(self, script_dir: str):
-        PromptComposerCustomLists.custom_lists  = utils.custom_lists(script_dir + "/custom-lists")
+    custom_lists  = {}
+      
+    @classmethod
+    def initialize(cls, script_dir: str) -> None:
+        custom_lists_path = os.path.join(script_dir, "custom-lists")
+        cls.custom_lists = utils.custom_lists(custom_lists_path)
 
     @classmethod
     def INPUT_TYPES(s):

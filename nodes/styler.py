@@ -8,16 +8,18 @@ class PromptComposerStyler:
     FUNCTION = "promptComposerStyler"
     CATEGORY = "AI WizArt/Prompt Composer Tools/Deprecated"
 
-    styles = None
+    styles = ["-"]
 
-    def __init__(self, script_dir: str):
-        styles = utils.read_words_from_file(os.path.join(script_dir, "lists/styles.txt"))
+    @classmethod
+    def initialize(cls, script_dir: str) -> None:
+        styles_path = os.path.join(script_dir, "lists", "styles.txt")
+        try:
+            styles = utils.read_words_from_file(styles_path)
+        except FileNotFoundError:
+            styles = []
 
         styles.sort()
-
-        styles = ['-'] + styles
-
-        PromptComposerStyler.styles = styles
+        cls.styles = ["-"] + styles
 
     @classmethod
     def INPUT_TYPES(s):

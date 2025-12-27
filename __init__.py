@@ -18,12 +18,16 @@ from .nodes import utils
 # Setup vars
 script_dir = os.path.dirname(__file__)
 
+PromptComposerCustomLists.initialize(script_dir)
+PromptComposerStyler.initialize(script_dir)
+PromptComposerEffect.initialize(script_dir)
+
 NODE_CLASS_MAPPINGS = {
-    "PromptComposerCustomLists": PromptComposerCustomLists(script_dir),
+    "PromptComposerCustomLists": PromptComposerCustomLists,
     "PromptComposerTextSingle": PromptComposerTextSingle,
     "promptComposerTextMultiple": PromptComposerTextMultiple,
-    "PromptComposerStyler": PromptComposerStyler(script_dir),
-    "PromptComposerEffect": PromptComposerEffect(script_dir),
+    "PromptComposerStyler": PromptComposerStyler,
+    "PromptComposerEffect": PromptComposerEffect,
     "PromptComposerGrouping": PromptComposerGrouping,
     "PromptComposerMerge": PromptComposerMerge,
 }
